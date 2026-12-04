@@ -237,6 +237,17 @@ CLEAR CONTEXT AFTER EACH SLICE. First write a handoff naming the finished slice,
 
 DON'T STOP UNTIL THE IMPLEMENTATION IS FINISHED. **THERE IS EXACTLY ONE REASON TO STOP: A REAL BLOCKER, AND THE LIST IN THIS PARAGRAPH IS THAT LIST.** Nothing outside it is a stop, however natural a pause it feels like. Going back a step to amend and re-review is not stopping. Finishing a slice is not stopping. Neither is a merged MR, a closed review round, a green pipeline, a handoff, a cleared context, or running out of things that felt urgent. A stop is when you need me: a credential only I hold; a decision only I can make, including whether a slice I asked for should not be built; a permission you were denied; a review gate that needs my reply; an escalation asking for my choice, which you forward verbatim; a round with NO reviewer leg left at all - a single missing leg is reported and continued past, never stopped on; the full-flow cap falling due on an unreviewed correction; a required test you cannot finish; no deployment authority; a credential exposed in an artifact; or a disagreement evidence cannot settle. Any step recorded BLOCKED is one of these. Say what is blocked, the last reviewed identity, and the exact action you need from me.
 
+**Notify the operator.** The main agent reports in the session when the
+operator needs to answer or act, or the whole job ends. Reviewers and
+subagents report to the agent that launched them. If the operator has
+authorized a connected destination for these updates (such as a Telegram
+chat), send one short notice per new request and one when the whole job ends.
+Give a brief task label, actual status and any action needed. Keep sensitive
+details out of channel messages. Count the session update if it already
+reaches that destination. Carry sent notices for open requests in the handoff.
+If the channel is absent or a send fails, the session update is enough.
+Existing stop and approval rules apply.
+
 **AUTO-DECIDE AFTER ONE HOUR. Owner instruction, 2026-09-14, verbatim:** *"if i am not reat on your
 questions like this one hour or more - chhose automatically option that you reccomend"*.
 
