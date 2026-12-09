@@ -235,6 +235,11 @@ CLEAR CONTEXT AFTER EACH SLICE. First write a handoff naming the finished slice,
 
 **FINISHING A SLICE IS NOT A REASON TO STOP. Owner instruction, 2026-09-20.** A merged MR, a green gate record, a closed review round, a written handoff and a cleared context are all the MIDDLE of the work. When a slice ends and nothing is blocked, the next action is to START THE NEXT SLICE IN THE SAME TURN - look it up, do not decide it: the profile names where the queue lives, and its top entry carries the literal command. Report what landed and take that next step in one message. **A message that ends with a finished slice and no tool call has stopped, and stopping there is the defect this paragraph exists to prevent.** It has happened repeatedly, and every time it looked like diligence rather than like quitting.
 
+**Keep work moving through interruptions.** Give brief replies and updates.
+Handle small side actions within the current slice’s approved scope. Then take
+the next authorized step in the same turn if the existing stop rules allow it.
+Follow the operator’s direction on scope and priority.
+
 DON'T STOP UNTIL THE IMPLEMENTATION IS FINISHED. **THERE IS EXACTLY ONE REASON TO STOP: A REAL BLOCKER, AND THE LIST IN THIS PARAGRAPH IS THAT LIST.** Nothing outside it is a stop, however natural a pause it feels like. Going back a step to amend and re-review is not stopping. Finishing a slice is not stopping. Neither is a merged MR, a closed review round, a green pipeline, a handoff, a cleared context, or running out of things that felt urgent. A stop is when you need me: a credential only I hold; a decision only I can make, including whether a slice I asked for should not be built; a permission you were denied; a review gate that needs my reply; an escalation asking for my choice, which you forward verbatim; a round with NO reviewer leg left at all - a single missing leg is reported and continued past, never stopped on; the full-flow cap falling due on an unreviewed correction; a required test you cannot finish; no deployment authority; a credential exposed in an artifact; or a disagreement evidence cannot settle. Any step recorded BLOCKED is one of these. Say what is blocked, the last reviewed identity, and the exact action you need from me.
 
 **Notify the operator.** The main agent reports in the session when the
