@@ -160,7 +160,7 @@ findings for the linked revisions, not proof that they run in a given project:
   is a separate option for mutation testing. Its inspected version counts
   compilation failures and timeouts as kills, and caches kills for unchanged
   function text. Those results alone do not meet step 10's mutation rules,
-  including test changes, full final runs and valid kills. Any later use needs
+  including test changes, full runs before releases or tags and valid kills. Any later use needs
   its own project validation. The complexity/duplication trial does not add it.
   It also skips uncovered sites, defaults to one worker per core and can restore
   an interrupted older run's backup into the real tree before a new run.

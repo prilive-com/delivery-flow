@@ -215,6 +215,8 @@ The default `dmf` and the full flow review the plan and a separate test plan bef
 they go green, every project gate category gets its own result, and the complete change gets a
 final review. Deliver through a merge or pull request, define rollback before deployment, and
 prove the result. Docs-only delivery records "docs only, no runtime surface".
+Ordinary slices check the affected code and keep mandatory project and CI checks.
+Run the full required test pack before a release or tag, on the exact target commit.
 
 At each completed slice and at task completion, after the required checks, reviews, delivery and
 proof, finalize a dated implementation report in the plan's retained working copy. Define that
@@ -297,7 +299,7 @@ permissions, scope decisions, an option the agent would refuse, or no recommenda
 | full flow | original re-review rules | original re-review rules | original re-review rules |
 
 A round uses the normal reviewer legs; it is not one reviewer. `dmf` keeps the
-full twelve steps, full plan, separate test plan, tests before code, all gates,
+full twelve steps, full plan, separate test plan, tests before code, all applicable gates,
 delivery proof and cleanup. Each stage has two required rounds and its own cap of three. Round 2
 reviews round 1's corrections. If round 1 changed nothing, round 2 is a fresh
 whole-artifact review with its ledger. All three `dmf` stages stay required even
@@ -362,8 +364,8 @@ Write one short plan, including step 2's design answers for software changes, te
 resources, safe-removal checks and the retained
 working-plan/report and evidence paths. There is no plan review or separate test-plan review.
 There are exactly two final review rounds with the normal reviewer legs. Tests still come first
-with the red recorded; for docs-only work step 8 is NOT TRIGGERED. Run every project gate before
-review and after any fix. Fixes after the second round are listed as "fixed after the second review,
+with the red recorded; for docs-only work step 8 is NOT TRIGGERED. Follow step 10 for
+the required checks. After a fix, rerun checks whose evidence the fix invalidates. Fixes after the second round are listed as "fixed after the second review,
 not re-reviewed". Re-review, its cap and the two clean rounds of product convergence do not apply.
 Delivery and its proof stay. Dropped steps are "dsf: not run", never PASS.
 

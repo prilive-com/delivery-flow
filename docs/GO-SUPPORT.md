@@ -223,7 +223,9 @@ language minimum and `//go:build go1.N` constraints.
 
 Use the project's test, build and CI commands during normal steps 1 and 2.
 Record each applicable category and the exact pinned toolchain and runner.
-Keep all existing binding gates and their order. Choose and record the gate
+Keep all existing binding gates and their order. Under step 10, scope ordinary
+slice checks to the affected code, including downstream effects. Run the full
+required pack before a release or tag. Choose and record the gate
 strategy for a new Go project within authorized work, without a separate
 setup or owner approval step. Optional assistance yes, no and undecided use
 the same gates. Optional findings on an existing project stay advisory until
@@ -236,10 +238,10 @@ valid module or workspace context and verify applicability.
 | Category | Example check | Policy |
 | --- | --- | --- |
 | Build | `go build -mod=readonly ./...` | Required default. |
-| Tests | `go test -count=1 -shuffle=on ./...` | Required default. Focused tests are useful during development. |
+| Tests | `go test -count=1 -shuffle=on ./...` | Required default. Use affected packages and tests for ordinary slices where that covers the impact. Use the full suite before a release or tag. |
 | Vet | `go vet ./...` | Required default. |
 | Format | `gofmt -l` on relevant project files | Required default. Use the project vendor and generated-file policy to select owned files. PASS needs exit 0 and empty output. |
-| Race | `go test -race -count=1 ./...` | Required for new Go projects with runnable tests. Use a supported GOOS/GOARCH and cgo runner, or a permitted capable CI runner. If required proof stays unavailable, mark BLOCKED. |
+| Race | `go test -race -count=1 ./...` | Required for new Go projects with runnable tests. Cover the affected scope on ordinary slices and the full set before a release or tag. Use a supported GOOS/GOARCH and cgo runner, or a permitted capable CI runner. If required proof stays unavailable, mark BLOCKED. |
 | Module integrity | `go mod tidy -diff` per module | Required default after module creation. A diff can make the command exit nonzero. |
 | Static analysis | `go tool staticcheck ./...` | Select an authorized pinned tool where appropriate. Reuse existing lint coverage. |
 | Vulnerabilities | `go tool govulncheck ./...` | Select an authorized pinned invocation where appropriate. If required and the scan or DB is unavailable, mark BLOCKED. |
