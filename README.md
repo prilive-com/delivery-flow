@@ -146,7 +146,8 @@ details, commands, live quotas and shared state stay on that machine.
 
 | preferred seat | when to use a fallback | fallback order |
 |---|---|---|
-| Claude or Codex | any applicable account quota window has less than 15% left, or reserve is still active | Grok, then agy |
+| Claude | its account quota is exhausted | Grok, then agy |
+| Codex | its existing below-15% reserve rule applies | Grok, then agy |
 
 Keep usable preferred reviewers first. Fill only eligible empty seats, in seat
 order, skipping any family already used. If both are limited, use Grok + agy;
@@ -174,24 +175,35 @@ Google seat. Record the fallback and its actual result, then return to the norma
 selection at a later launch when it is eligible again. The local profile gives
 the exact catalogue ID and launch checks; no account default is changed.
 
-Both reviewers use the lowest remaining account quota across the windows that
-apply to the review. **Below 15% remaining** starts reserve. Exactly 15% does
-not start it. A confirmed Claude account usage-limit rejection can also start
-reserve. Each reviewer returns independently once every window that triggered
-its reserve has fresh proof it refilled to **100%** and no applicable window
-is currently below 15%. Keep the fallback and record the gap if reset proof
-is missing. A partial recovery or a reset time passing does not prove a refill.
+Claude's quota state is separate from Codex's. Use fresh provider usage/limit
+evidence, with the account and affected windows recorded. A cached reading,
+context meter, usage-read error or expected reset time is not proof of quota
+exhaustion or a full reset. Keep proven reserve until every affected window has
+fresh full-reset evidence. If that evidence is not available, keep the fallback
+and continue; record the gap and report it once after the expected reset time.
+That report is not an approval stop. A real account usage-limit rejection of a
+Claude turn can start reserve; it cannot prove a reset. Claude has no new 15%
+trigger in this correction.
 
-Use fresh provider readings and keep each account's reserve history across
-sessions. Missing or cached usage does not clear a recorded reserve. When a
-Claude percentage cannot be read, launch Claude normally only if it has no
-known quota block or lost history. Record that the reading is unavailable.
-Codex requires a usable fresh quota read and a proven normal mode. A new Codex
-account starts normal at 15% or more across its applicable windows. Restore
-lost history or verify a fresh 100% reading in every applicable window on the
-same account before returning to normal. Leave a reserved seat empty if no
-eligible fallback can fill it. Continue with any eligible seats and report
-missing legs. Zero valid legs stops the round.
+Read the current Codex account quota before each reviewer attempt and round. Use the lowest
+remaining percentage across its applicable windows. **Below 15% remaining**, keep Codex in
+reserve and use **Grok, then agy** if Grok cannot return a valid review. Exactly 15% does not
+start reserve. Once reserve starts, keep that mode across sessions until every window that caused
+it has fresh evidence of its own full reset to **100%** (a full reading or explicit provider proof
+of a full refill before later usage), and no applicable window is still
+below 15%. Then return to Codex before the next reviewer launch. A partial recovery, a different
+window's reset, or an expected/advanced reset time alone is not enough. Shared use can hide the
+full reading; keep reserve and record that evidence gap if a full reset cannot be proved.
+
+Remaining quota is 100 minus the service's used percentage. It is not context capacity.
+Keep the account/window identities and reset evidence in a shared retained handoff, with safe
+updates by concurrent agents. Unknown data or a service denial is not numeric proof of low quota or a full reset. A failed
+fresh read never permits Codex. Restore lost state, or use a fresh same-account read showing all
+applicable windows at 100%, to recover normal mode.
+Grok and agy may replace either quota-blocked seat under the table above. If a
+seat cannot be filled, record it and continue with the eligible families left;
+do not spend the Codex reserve or count a fallback twice. Zero valid legs is a stop.
+Keep the existing validity, effort, family and zero-reviewer stop rules.
 
 ## What it is for
 
