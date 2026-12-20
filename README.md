@@ -27,7 +27,7 @@ independent reviewer rules, and token-budget rules that cut repetition while kee
 In `DELIVERY-FLOW.md`, **I** and **me** are the person who adopts the flow; **you** is the agent
 working for them.
 
-## Current state (2026-11-20)
+## Current state (2026-12-20)
 
 The delivery rules are in use. The repository also has an optional `dflow`
 telemetry tool, delivered in [PR #21](https://github.com/prilive-com/delivery-flow/pull/21).
@@ -43,6 +43,7 @@ The flow also requires full jobs to fit the available shared resources. Its
 | Delivery flow | Active. `dmf` is the default, with two required rounds and up to three per stage. `dsf` has two final rounds. See [the mode table](#flow-modes-dmf-is-the-default). |
 | Reviewer policy | The maintainer prefers Claude, then Codex, with quota fallbacks. Each adopter defines a local profile. See [the policy below](#maintainers-current-reviewer-policy). |
 | Active execution and measurement procedure | In the flow rules. Discover installed tooling, reuse artifacts, wait natively and measure supported completed scopes. Missing measurement is recorded without a new owner stop. Install and verify actual shared instruction copies as well as publishing the source. |
+| [Parallel planning pilot](docs/RESOURCE-STORAGE.md#parallel-planning-pilot) | Optional and off by default. While one slice is in change review, a project may allow one independent next slice through its first plan review if capacity permits. Recheck after delivery. Implementation and merges stay sequential. No speed gain is assumed. |
 | Resource and storage policy | Active instructions. Check the full shared budget, use a suitable existing runner, and queue heavy work when capacity is short. Docker, native controls, VMs and CI are options. An extra work disk is optional. Full tests, reviews and evidence stay required. |
 | Resource enforcement on each machine | Verify the actual provider and its scope in the local profile. The guide is not a cross-platform runner or proof of Windows, WSL or macOS runtime support. No universal zero-OOM or measured efficiency claim is made. |
 | Optional-tool setup | On-demand Context7, Playwright MCP and Go 1.27+ setup procedures. Go assistance is project-only. Check real client and platform readiness in each project. The user-only Claude Code shortcut remains an optional template. |
