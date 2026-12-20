@@ -74,6 +74,12 @@ readable by the rest. The failure is invisible — reading another leg's notes m
 One file per family, named by family, addressed by **absolute path**, plus a brief line forbidding a
 leg to read any other. A leg's working directory is rarely what you assume.
 
+Give each attempt fresh, task-owned paths for scratch, probes and outputs.
+Keep live filings outside shared searches. Never reuse another attempt's result.
+This separates writes only. Keep full access to the project, repositories,
+artifacts, tools, host, local network and Internet within existing permissions.
+The ban on reading another leg's filing in the same round still applies.
+
 ## A leg counts only if it actually ran
 
 **Exit code is not evidence.** A tool can report success having done nothing. Each of these

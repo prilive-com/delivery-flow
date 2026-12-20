@@ -40,6 +40,41 @@ No extra disk: use the normal disk-backed work path. A configured preferred volu
 
 Use actual available bytes, filesystem allocation limits (such as available inodes/file records), admitted remaining growth and a configured reserve for each affected filesystem, including evidence storage. Do not promise a hard quota from monitoring alone. In a VM/VHD, check physical host backing space as well as guest free space. A remote Docker bind source belongs to its daemon host; validate mapping. Prefer the executing environment's compatible filesystem, not one universal path or format.
 
+## Parallel planning pilot
+
+Off by default. A project can opt in through its existing profile. Keep stricter
+project rules. One lead checks the queue across sessions and keeps one writer
+for shared records. Allow at most two slices in the project, both authorized.
+If the lead cannot confirm an exclusive claim on the next ready slice, stay sequential.
+
+- **Before overlap**, check current CPU load, RAM, free space on every affected
+  volume, running jobs and reviewer quota under the existing profile. Include
+  other projects, both reviewer teams, their builds and the current slice's
+  remaining checks. Keep the required reserves. If capacity or quota is unclear
+  or a review would lose a seat, stay sequential. Recheck before each extra launch.
+- **During A's step 11**, B may run steps 1–3 and its first plan review in order.
+  B must be independent of A's results, decisions, contracts and mutable state.
+  If B has no plan review (including `dsf`), or independence is unclear, wait.
+  Use separate working copies, frozen inputs and evidence. Defer shared setup.
+  Keep all normal review rules. Give A priority. Include the step 2 test
+  strategy and red command. B stops after its first plan review. No separate
+  test plan (step 7), implementation, shared edits or delivery. Never overlap
+  rounds within a slice.
+- **If conditions change**, stop adding overlap. Preserve work and collect running
+  reviews under the usual rules. A pause or BLOCKED state still stops advancement.
+  Record B's identity, round status and evidence in A's handoff.
+- **After A completes step 12**, recheck B's authorization, queue position,
+  baseline, dependencies, decisions and frozen inputs before continuing.
+  Resolve its findings and review the current plan in the next required round.
+  Follow the mode's amendment rules for changes. Never credit stale evidence or
+  repeat a completed round to buy more reviews. Keep the count and never reset
+  the stage budget.
+
+Compare time to deliver both slices with comparable sequential work. Include
+rechecks, retries, resource use, missing reviewers, rework and escaped defects.
+If overlap harms quality or brings no clear gain, return to sequential work.
+Keep all evidence. No scheduler or new approval step is needed.
+
 ## Run, record and finish
 
 Admit complete heavy work before launch. Queue or use an approved sufficient runner when it cannot fit. Normal children reuse the admitted envelope without self-deadlocking on a second lease. Track real helper/daemon boundaries. Keep every required test, selected model/effort, review round, full access/context/output and original evidence. Caps are emergency protection; a normal-work resource failure is not a successful optimization.
