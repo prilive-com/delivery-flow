@@ -27,7 +27,7 @@ independent reviewer rules, and token-budget rules that cut repetition while kee
 In `DELIVERY-FLOW.md`, **I** and **me** are the person who adopts the flow; **you** is the agent
 working for them.
 
-## Current state (2026-12-20)
+## Current state (2026-12-21)
 
 The delivery rules are in use. The repository also has an optional `dflow`
 telemetry tool, delivered in [PR #21](https://github.com/prilive-com/delivery-flow/pull/21).
@@ -328,7 +328,7 @@ Agent-written "full flow" labels from standing binary `dsf`/full rules that
 only mean "not dsf", generic full-flow boilerplate and older general full-over-`dsf`
 preferences use this newer default for new slices. A specific owner
 choice of the full review regime stays full.
-Otherwise prose-only tasks and eligible simple work keep `dsf`. All other work,
+Otherwise use `dsf` for prose-only tasks, eligible review fixes and simple work as described below. All other work,
 including big tasks, uses `dmf`. Ask for "full flow" to use the original cap,
 re-review and convergence rules. Record the selected mode and trigger in the
 plan and MR. Slices already running when this rule takes effect keep their recorded mode
@@ -348,6 +348,8 @@ Runnable examples are not docs-only. The agent may choose `dsf` for simple work 
 Shipping code, tests, configuration, process or launcher scripts, step 6's approval list, outward-facing
 or hard-to-reverse work are not simple. If in doubt, use the default `dmf`, unless the owner selected another mode. Record the trigger in the plan
 and MR, or in the existing task report for completion work with no tracked content change.
+
+**Review fixes.** A separate, authorized task solely to fix one accepted review finding in production code with a regression test uses `dsf` only within the reviewed design. This exception never applies when a prose task gains executable work. Cite the finding and the reviewed plan revision, reproduce the failure first and check scope and design against that plan in both final rounds. Keep in-scope corrections in the active slice under its existing mode and budget. See [flow selection](DELIVERY-FLOW.md) for exclusions and the switch to `dmf` if eligibility is unclear or lost.
 
 Write one short plan, including step 2's design answers for software changes, temporary
 resources, safe-removal checks and the retained
