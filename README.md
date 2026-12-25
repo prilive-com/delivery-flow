@@ -27,7 +27,7 @@ independent reviewer rules, and token-budget rules that cut repetition while kee
 In `DELIVERY-FLOW.md`, **I** and **me** are the person who adopts the flow; **you** is the agent
 working for them.
 
-## Current state (2026-12-21)
+## Current state (2026-12-25)
 
 The delivery rules are in use. The repository also has an optional `dflow`
 telemetry tool, delivered in [PR #21](https://github.com/prilive-com/delivery-flow/pull/21).
@@ -217,7 +217,11 @@ the source, decisions, check evidence, deployment/rollback facts and follow-up i
 to return to the task. After saving and verifying those records, remove the task's no-longer-needed
 temporary files, isolated caches, builds and test resources. Check ownership and current use first.
 Keep live/shared resources and required evidence, and record cleanup results and reasons for
-anything retained. A blocked or READY_FOR_DEPLOYMENT handoff updates the same report with the real
+anything retained. Under the [retention rules](docs/RESOURCE-STORAGE.md#run-record-and-finish),
+save the proof without bundling disposable work. Carry deferred cleanup forward with a responsible
+agent and a trigger, such as the last use of a private cache. Keep failed cleanup open.
+Required evidence never expires automatically.
+A blocked or READY_FOR_DEPLOYMENT handoff updates the same report with the real
 state, kept resources, next responsible actor/action and cleanup condition; resume it when proof succeeds.
 Cancelled or abandoned work records that outcome and uses the same retention and safe-cleanup rules.
 Use `dsf` for this completion phase even after a `dmf` or full-flow task. Reuse its plan and completed gate/review
