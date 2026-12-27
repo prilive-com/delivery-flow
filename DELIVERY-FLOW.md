@@ -72,6 +72,8 @@ Name the temporary resources the task will create, how their ownership and safe 
 
 Use disk-backed, task-owned scratch and supported native caches. Prefer an approved available work volume; otherwise use the ordinary verified disk path. If a configured volume becomes missing, wrong or full, queue or use only a freshly checked allowed fallback for new work; never silently write through a missing mountpoint, move frozen/running work or format/migrate storage. RAM scratch needs a bounded purpose, owner, budget and end condition. Keep required source/context/evidence durable and outside cache eviction. Respect native cache compatibility and required fresh checks; never globally clean a shared cache to complete a task.
 
+**Low disk space.** If an action may run out of space, follow the [disk space procedure](docs/RESOURCE-STORAGE.md#when-disk-space-may-fall-short). Try safe cleanup across the affected storage. For this recovery only, you may remove other tasks’ disposable items and container volumes within your authority. Require at least 80% confidence each item is no longer needed, all step 12 safety checks and explicit agreement from every active owner of the item. Recheck capacity before launch.
+
 **CHECK THE DESIGN WHERE IT CHANGES.** For software changes, including configuration and scripts, answer these questions in the existing plan, including the short `dsf` plan. Keep the answers brief and in proportion to the change. Cite the affected paths and the intended checks. For a question that does not apply, give the reason.
 
 - Where does outside data enter, and where is it checked? Can the existing data types prevent an invalid state?

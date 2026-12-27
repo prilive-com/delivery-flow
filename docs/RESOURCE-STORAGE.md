@@ -40,6 +40,16 @@ No extra disk: use the normal disk-backed work path. A configured preferred volu
 
 Use actual available bytes, filesystem allocation limits (such as available inodes/file records), admitted remaining growth and a configured reserve for each affected filesystem, including evidence storage. Do not promise a hard quota from monitoring alone. In a VM/VHD, check physical host backing space as well as guest free space. A remote Docker bind source belongs to its daemon host; validate mapping. Prefer the executing environment's compatible filesystem, not one universal path or format.
 
+## When disk space may fall short
+
+If expected peak growth may exceed the capacity above, try to recover the gap before starting. Check the actual storage behind each path, VM or container service. Leave unrelated disks alone.
+
+1. **Look across the affected storage.** Start with your own disposable work. If needed, look in all authorized locations, including other projects, temporary directories, caches, build outputs, Docker images, containers and volumes. Prefer low-risk items. Follow shared cache and host policies.
+2. **Check each candidate.** Require at least 80% confidence it is no longer needed. Record the evidence for that judgment, such as a completed task record identifying a disposable test build. Age, size, a missing process or an “unused” label alone cannot establish this. Confidence cannot replace permission, verified ownership or step 12 protections.
+3. **Coordinate with active owners.** Ask each through an authorized channel whether the exact path or resource ID can be removed now. Let them remove it or wait for an explicit yes for that item. Skip it on refusal, silence or uncertainty and try other candidates. An agent's yes cannot grant wider rights. If no owner is active, verify release from the owning task’s records or the applicable host policy. Skip items with unknown ownership.
+4. **Remove only verified items.** Before each removal, including after any wait, confirm the item can still help a current shortfall on that storage. Recheck identity, contents, mounts and current use by agents, processes and running or stopped containers. Skip changed or uncertain targets. Keep anything in use or protected by step 12, including evidence and rollback copies. A detached volume may hold persistent data. Remove a volume only with proof its contents are disposable. Use exact targets and scoped native commands. Never use this procedure for blanket pruning or clearing entire shared caches, even where separate host maintenance allows it.
+5. **Measure again.** Check free space after each removal. Record decisions, owner replies, targets, commands, results and space before and after in the existing run record. Stop cleanup as soon as the full action fits with concurrent growth and reserve. Recheck before launch. If still short, queue or use a freshly verified approved fallback. Keep every required check.
+
 ## Parallel planning pilot
 
 Off by default. A project can opt in through its existing profile. Keep stricter
