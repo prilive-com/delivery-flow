@@ -5,8 +5,8 @@ independent reviewer run: one model family. A **round** is one launch of every l
 same frozen artifact.
 
 The selected flow sets the number of rounds, not the number of reviewer legs.
-Default `dmf` runs two required rounds, with a third for a material change to
-what the stage reviewed after round 2, at each stage: implementation plan, separate test plan,
+Default `dmf` runs two required rounds, with a third only when the product changed
+after round 2, at each stage: implementation plan, separate test plan,
 and final changes. Each stage has its own cap of three. `dsf` runs only two final rounds.
 Full flow keeps its original cap and convergence rules. Use DELIVERY-FLOW.md
 for selection, later corrections and amendments; the family and validity rules
@@ -53,6 +53,9 @@ Across rounds the corrections travel; that is re-review, not debate.
   get confident prose instead of evidence.
 - **"Say which rule or file each finding rests on."** Converts taste into something checkable, and
   exposes a leg inventing a standard your project does not hold.
+- **"With each finding, name the harm: who is hurt and how in real use, or say that it is a point about
+  proof or wording."** The author weighs findings by harm (DELIVERY-FLOW.md, step 5). This asks for a
+  label, not for fewer findings.
 - **A "known and deliberate — do not report unless you think it is wrong" section.** Listing the
   intentional red gates and accepted trade-offs buys back a round of noise, and invites disagreement
   exactly where you are least sure.
