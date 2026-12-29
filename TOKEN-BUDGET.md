@@ -375,7 +375,7 @@ round's conversation.
 | the frozen identity block: baseline, head, tree, diff hashes, and the command to reproduce them | verbatim transcripts of prior rounds |
 | the **delta** since the last round | superseded code and superseded prose |
 | its **blast radius** | multi-paragraph debate over closed items |
-| a **one-line disposition ledger**: `ID \| file:line \| ACCEPT/REJECT/DEFER \| evidence` | passing tool logs and redundant file dumps |
+| a **one-line disposition ledger**: `ID \| file:line \| ACCEPT/REJECT/DEFER/NOTED \| evidence` | passing tool logs and redundant file dumps |
 | open findings and disputed claims | anything already dispositioned, in prose |
 | the stable known-and-deliberate list | |
 | **paths to the complete evidence**, and full repository access | |

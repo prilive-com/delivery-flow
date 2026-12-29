@@ -307,12 +307,15 @@ whole-artifact review with its ledger. All three `dmf` stages stay required even
 for explicitly selected `dmf` on prose: the separate test plan covers document checks. Two clean rounds and
 the full-flow five-round cap do not apply to `dmf`.
 
-Resolve findings and run the required checks. Any material change to the reviewed scope, design,
-test strategy, code or proof claims after round 2, from review fixes, gate results
-or the author, requires round 3 on the corrected
-artifact and its delta. Otherwise the stage finishes after two rounds. A refusal
+Resolve findings and run the required checks. Round 3 runs only when the product changed after
+round 2: a change to the scope, the design, production code, configuration, or a command, example or
+script that an operator runs as it is, from review fixes, gate results or the author, requires
+round 3 on the corrected artifact and its delta. Changes only to tests, proof claims, check tooling,
+process records, comments and the wording of documents are made and listed as "fixed after the
+second review, not re-reviewed", with any file they add; they open no round. Otherwise the stage
+finishes after two rounds. A refusal
 or missing leg alone uses existing retry/degradation rules, not an extra round. Recording counts, dispositions, evidence paths and later observed facts that do
-not change those decisions or claims is bookkeeping; it does not trigger round 3.
+not change those decisions is bookkeeping; it does not trigger round 3.
 Existing retained-report and tracked-edit delivery rules still apply. A later material in-scope amendment to a stage that
 closed at two uses its remaining third round before advancing with it or delivering
 it. Record each stage's actual count, cap and reason in the plan, finding register, MR
@@ -323,13 +326,20 @@ third round for any currently unreviewed material change after round 2, even one
 made before this update. Keep its old marker as history and append the new review
 result. Already delivered tasks are not reopened solely for the new budget.
 
-List material corrections after round 3 in the plan, relevant register and MR as "fixed
+List corrections after round 3 in the plan, relevant register and MR as "fixed
 after the third review, not re-reviewed", with their stage, paths and checks. The
 cap adds no fourth round or approval wait solely because the budget ended.
-In-scope amendments update the plan and test strategy, use remaining stage rounds,
+In-scope amendments update the plan and test strategy, use remaining stage rounds when material,
 and disclose changes after the cap to remaining stages. Do not reset budgets to
 buy more rounds. Real blockers, scope limits, reviewer validity and tests-first
 still apply. `dsf` keeps its two final rounds; full flow keeps its original cap.
+
+A true finding is not yet work (owner decision, 2026-12-29, a trial). Fix a finding that names real
+harm a user or operator can meet, or a test gap through which a real defect in the behaviour the slice
+changes or could break would reach them. Record other true findings as `NOTED` and build nothing for them; `NOTED` never
+replaces a required step, gate or proof. For a rare condition take the smallest safe answer. One-use
+scripts and the task's own check tooling get no mutants. The trial is judged by defects found after
+delivery.
 
 An explicit owner mode for the current task wins, including for documents. A
 specific owner-approved project regime or owner-ordered queued mode remains unless
@@ -340,7 +350,10 @@ Agent-written "full flow" labels from standing binary `dsf`/full rules that
 only mean "not dsf", generic full-flow boilerplate and older general full-over-`dsf`
 preferences use this newer default for new slices. A specific owner
 choice of the full review regime stays full.
-Otherwise use `dsf` for prose-only tasks, eligible review fixes and simple work as described below. All other work,
+Otherwise use `dsf` for prose-only tasks, small low-risk changes (at most 100 changed lines of
+production code, configuration and scripts that ship, low risk in the change and in its delivery,
+with no change to a public API, data, security, authentication or permissions; a scope that outgrows
+this switches to `dmf`), eligible review fixes and simple work as described below. All other work,
 including big tasks, uses `dmf`. Ask for "full flow" to use the original cap,
 re-review and convergence rules. Record the selected mode and trigger in the
 plan and MR. Slices already running when this rule takes effect keep their recorded mode
@@ -348,7 +361,7 @@ unless the owner changes it, including their mode's own eligibility checks.
 When automatic prose-only `dsf` gains executable work, record its real state and
 continue in a new software slice within the authorized task, `dmf` by default.
 Keep the prose review history; it does not count as software-stage reviews.
-The software slice gets its own plan, test-plan and final-change reviews. This
+The software slice gets the reviews its mode requires. This
 is new executable scope, not a budget reset for the same scope.
 Step 12's report and cleanup phase always uses `dsf`.
 
