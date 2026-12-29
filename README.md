@@ -221,6 +221,9 @@ Keep the reviewed plan bytes and
 the source, decisions, check evidence, deployment/rollback facts and follow-up instructions needed
 to return to the task. After saving and verifying those records, remove the task's no-longer-needed
 temporary files, isolated caches, builds and test resources. Check ownership and current use first.
+A task answers for everything its commands leave behind, including side effects it never named. It
+checks what a run left behind, removes its own disposable leftovers itself, and does not wait for the
+end of a slice when storage runs low.
 Keep live/shared resources and required evidence, and record cleanup results and reasons for
 anything retained. Under the [retention rules](docs/RESOURCE-STORAGE.md#run-record-and-finish),
 save the proof without bundling disposable work. Carry deferred cleanup forward with a responsible
